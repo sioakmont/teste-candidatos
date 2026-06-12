@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste de Candidatos</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding-top: 50px;">
+
+<h2>Teste de Conhecimento</h2>
+
+<div id="start">
+  <input id="name" placeholder="Seu nome" style="padding:10px"><br><br>
+  <button onclick="start()">Iniciar</button>
+</div>
+
+<div id="quiz" style="display:none;">
+  <h3 id="user"></h3>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<div id="result" style="display:none;">
+  <h2>Resultado</h2>
+  <p id="score"></p>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "O que é JavaScript?",
+    o: ["Linguagem de programação", "Banco de dados", "Sistema operacional", "Framework"],
+    a: 0
+  },
+  {
+    q: "O que é HTML?",
+    o: ["Linguagem de marcação", "Linguagem de programação", "Banco de dados", "API"],
+    a: 0
+  },
+  {
+    q: "Qual dessas é front-end?",
+    o: ["React", "MySQL", "Linux", "Docker"],
+    a: 0
+  }
+];
+
+let current = 0;
+let score = 0;
+let name = "";
+
+function start() {
+  name = document.getElementById("name").value;
+  document.getElementById("start").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  document.getElementById("user").innerText = name;
+  show();
+}
+
+function show() {
+  const q = questions[current];
+  document.getElementById("question").innerText = q.q;
+
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.style.display = "block";
+    btn.style.margin = "5px auto";
+    btn.onclick = () => answer(i);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function answer(i) {
+  if (i === questions[current].a) score++;
+
+  current++;
+  if (current < questions.length) {
+    show();
+  } else {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("score").innerText = name + ", você acertou " + score + " de " + questions.length;
+  }
+}
+</script>
+
+</body>
+</html>
